@@ -5,6 +5,7 @@ import CartScreen from '../screens/products/CartScreen';
 import { useSelector } from 'react-redux';
 import { selectCartCount } from '../redux/slices/cartSlice';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import UsersScreen from '../screens/users/UsersScreen';
 
 export type TabParamList = {
   Products: undefined;
@@ -28,6 +29,8 @@ export default function TabNavigator() {
             iconName = 'list';
           } else if (route.name === 'Cart') {
             iconName = 'cart';
+          } else if (route.name === 'Users') {
+            iconName = 'person';
           } else {
             iconName = 'ellipse';
           }
@@ -44,6 +47,7 @@ export default function TabNavigator() {
         component={CartScreen}
         options={{ tabBarBadge: count > 0 ? count : undefined }}
       />
+      <Tab.Screen name="Users" component={UsersScreen} />
     </Tab.Navigator>
   );
 }
