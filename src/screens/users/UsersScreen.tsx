@@ -1,15 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { View, FlatList, Text, TouchableOpacity } from 'react-native';
-import { fetchUsers, ApiUser } from '../../services/users';
+import React from 'react';
+import { View, FlatList, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useUsers } from '../../hooks/useUsers';
 
 export default function UsersScreen() {
-  const [users, setUsers] = useState<ApiUser[]>([]);
+  const { users, loading, isConnected } = useUsers();
   const nav = useNavigation<any>();
 
-  useEffect(() => {
-    (async () => setUsers(await fetchUsers()))();
-  }, []);
+  console.log('Network status:', isConnected);
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
   return (
     <FlatList
